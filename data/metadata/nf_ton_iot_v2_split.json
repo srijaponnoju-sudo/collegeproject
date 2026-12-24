@@ -1,0 +1,57 @@
+{
+  "seed": 42,
+  "ratios": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "removed_columns": [
+    "IPV4_SRC_ADDR",
+    "IPV4_DST_ADDR",
+    "L4_SRC_PORT",
+    "L4_DST_PORT"
+  ],
+  "shared_rows": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "counts": {
+    "train": {
+      "xss": 667669,
+      "Benign": 429223,
+      "dos": 194720,
+      "ddos": 176199,
+      "password": 127846,
+      "injection": 114032,
+      "scanning": 19032,
+      "mitm": 5352,
+      "ransomware": 391,
+      "backdoor": 96
+    },
+    "val": {
+      "xss": 143073,
+      "Benign": 91976,
+      "dos": 41725,
+      "ddos": 37757,
+      "password": 27395,
+      "injection": 24436,
+      "scanning": 4078,
+      "mitm": 1147,
+      "ransomware": 84,
+      "backdoor": 21
+    },
+    "test": {
+      "xss": 143072,
+      "Benign": 91977,
+      "dos": 41726,
+      "ddos": 37757,
+      "password": 27396,
+      "injection": 24435,
+      "scanning": 4078,
+      "mitm": 1147,
+      "ransomware": 84,
+      "backdoor": 20
+    }
+  }
+}
