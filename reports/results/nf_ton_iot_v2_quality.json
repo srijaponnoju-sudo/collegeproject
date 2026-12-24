@@ -1,0 +1,10 @@
+{
+  "rows": 16940496,
+  "missing": {},
+  "infinite": {},
+  "negative": {},
+  "constant": [],
+  "near_constant_99.9": [],
+  "duplicate_rows": 0,
+  "duplicates_without_ip_and_port": 14462552
+}
