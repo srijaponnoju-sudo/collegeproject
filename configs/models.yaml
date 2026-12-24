@@ -1,0 +1,5 @@
+# Starting values, not tuned results.
+random_forest: {n_estimators: 200}
+xgboost: {n_estimators: 300, max_depth: 8, learning_rate: 0.1}
+isolation_forest: {n_estimators: 200}
+autoencoder: {hidden_layers: [32, 16, 8], epochs: 50, batch_size: 512}

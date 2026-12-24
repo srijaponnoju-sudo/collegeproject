@@ -1,0 +1,4 @@
+enabled: false          # live capture stays off until authorised and built
+interface: null
+psi_threshold: 0.2
+ks_alpha: 0.05

@@ -1,0 +1,4 @@
+level: INFO
+file: acd.log
+max_bytes: 5000000
+backup_count: 3

@@ -1,0 +1,9 @@
+# Relative to the project root.
+raw: data/raw
+interim: data/interim
+processed: data/processed
+feature_mappings: data/feature_mappings
+models: models/trained
+model_metadata: models/metadata
+experiments: experiments
+logs: logs

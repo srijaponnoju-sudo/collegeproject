@@ -1,0 +1,2 @@
+metrics: [precision, recall, f1_macro, pr_auc, false_positive_rate, ece, brier]
+calibration_bins: 15

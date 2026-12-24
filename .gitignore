@@ -1,0 +1,41 @@
+# Data: keep only the folder placeholders
+/data/**
+!/data/**/
+!/data/**/.gitkeep
+/models/trained/**
+!/models/trained/.gitkeep
+/experiments/*/*
+!/experiments/*/.gitkeep
+/logs/*
+!/logs/.gitkeep
+
+# Captures, datasets, weights, databases
+*.pcap
+*.pcapng
+*.csv
+*.parquet
+*.zip
+*.joblib
+*.pkl
+*.pt
+*.pth
+*.ubj
+*.db
+*.sqlite
+
+# Secrets and credentials
+.env
+.env.*
+*.key
+*.pem
+secrets*
+credentials*
+.streamlit/secrets.toml
+
+# Environments and temporary files
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+*.tmp
