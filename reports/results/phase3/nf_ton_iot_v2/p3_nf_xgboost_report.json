@@ -1,0 +1,329 @@
+{
+  "dataset": "nf_ton_iot_v2",
+  "model": "xgboost",
+  "params": {
+    "max_depth": 8,
+    "weighting": "none"
+  },
+  "trees": 100,
+  "seed": 42,
+  "features": [
+    "PROTOCOL",
+    "L7_PROTO",
+    "IN_BYTES",
+    "IN_PKTS",
+    "OUT_BYTES",
+    "OUT_PKTS",
+    "TCP_FLAGS",
+    "CLIENT_TCP_FLAGS",
+    "SERVER_TCP_FLAGS",
+    "FLOW_DURATION_MILLISECONDS",
+    "DURATION_IN",
+    "DURATION_OUT",
+    "MIN_TTL",
+    "MAX_TTL",
+    "LONGEST_FLOW_PKT",
+    "SHORTEST_FLOW_PKT",
+    "MIN_IP_PKT_LEN",
+    "MAX_IP_PKT_LEN",
+    "SRC_TO_DST_SECOND_BYTES",
+    "DST_TO_SRC_SECOND_BYTES",
+    "RETRANSMITTED_IN_BYTES",
+    "RETRANSMITTED_IN_PKTS",
+    "RETRANSMITTED_OUT_BYTES",
+    "RETRANSMITTED_OUT_PKTS",
+    "SRC_TO_DST_AVG_THROUGHPUT",
+    "DST_TO_SRC_AVG_THROUGHPUT",
+    "NUM_PKTS_UP_TO_128_BYTES",
+    "NUM_PKTS_128_TO_256_BYTES",
+    "NUM_PKTS_256_TO_512_BYTES",
+    "NUM_PKTS_512_TO_1024_BYTES",
+    "NUM_PKTS_1024_TO_1514_BYTES",
+    "TCP_WIN_MAX_IN",
+    "TCP_WIN_MAX_OUT",
+    "ICMP_TYPE",
+    "ICMP_IPV4_TYPE",
+    "DNS_QUERY_ID",
+    "DNS_QUERY_TYPE",
+    "DNS_TTL_ANSWER",
+    "FTP_COMMAND_RET_CODE"
+  ],
+  "rows": {
+    "train": 1734560,
+    "validation": 371692,
+    "tuning": 75839
+  },
+  "trials": [
+    {
+      "max_depth": 6,
+      "weighting": "none",
+      "val_macro_f1": 0.6872188902865473
+    },
+    {
+      "max_depth": 6,
+      "weighting": "sqrt",
+      "val_macro_f1": 0.6626081279437385
+    },
+    {
+      "max_depth": 8,
+      "weighting": "none",
+      "val_macro_f1": 0.6903264935319726
+    },
+    {
+      "max_depth": 8,
+      "weighting": "sqrt",
+      "val_macro_f1": 0.6687398915917865
+    }
+  ],
+  "train_seconds": 678.7533445358276,
+  "model_mb": 6.095298,
+  "reload_check": true,
+  "versions": {
+    "python": "3.13.18",
+    "sklearn": "1.6.1"
+  },
+  "limitations": [
+    "random split, not time based",
+    "only classes seen in training"
+  ],
+  "results": {
+    "validation": {
+      "accuracy": 0.8820098361008577,
+      "macro": {
+        "precision": 0.8478463444081623,
+        "recall": 0.7315442065562564,
+        "f1-score": 0.7688364884428437,
+        "support": 371692.0
+      },
+      "weighted": {
+        "precision": 0.8827638903048011,
+        "recall": 0.8820098361008577,
+        "f1-score": 0.8787728788606622,
+        "support": 371692.0
+      },
+      "per_class": {
+        "Benign": {
+          "precision": 0.9758271590973361,
+          "recall": 0.9379403322605897,
+          "f1-score": 0.9565087232025546,
+          "support": 91976.0
+        },
+        "backdoor": {
+          "precision": 0.8666666666666667,
+          "recall": 0.6190476190476191,
+          "f1-score": 0.7222222222222222,
+          "support": 21.0
+        },
+        "ddos": {
+          "precision": 0.9546108899991532,
+          "recall": 0.8957014593320444,
+          "f1-score": 0.9242184083952777,
+          "support": 37757.0
+        },
+        "dos": {
+          "precision": 0.7593434623488965,
+          "recall": 0.8204913121629719,
+          "f1-score": 0.7887340168183389,
+          "support": 41725.0
+        },
+        "injection": {
+          "precision": 0.8100841399380021,
+          "recall": 0.524021934850221,
+          "f1-score": 0.6363839673980568,
+          "support": 24436.0
+        },
+        "mitm": {
+          "precision": 0.9570405727923628,
+          "recall": 0.34960767218831734,
+          "f1-score": 0.51213282247765,
+          "support": 1147.0
+        },
+        "password": {
+          "precision": 0.8375494816211122,
+          "recall": 0.8109509034495346,
+          "f1-score": 0.8240356083086053,
+          "support": 27395.0
+        },
+        "ransomware": {
+          "precision": 0.8191489361702128,
+          "recall": 0.9166666666666666,
+          "f1-score": 0.8651685393258427,
+          "support": 84.0
+        },
+        "scanning": {
+          "precision": 0.6305170239596469,
+          "recall": 0.4904364884747425,
+          "f1-score": 0.5517241379310345,
+          "support": 4078.0
+        },
+        "xss": {
+          "precision": 0.8676751114882323,
+          "recall": 0.9505776771298567,
+          "f1-score": 0.9072364383488539,
+          "support": 143073.0
+        }
+      },
+      "roc_auc": {
+        "Benign": 0.9914560929338494,
+        "backdoor": 0.9893464406757077,
+        "ddos": 0.9942080822421538,
+        "dos": 0.9762177484702008,
+        "injection": 0.9368728717060091,
+        "mitm": 0.9694058668948751,
+        "password": 0.9903225198672696,
+        "ransomware": 0.9999887554319914,
+        "scanning": 0.9832055263294023,
+        "xss": 0.9727077575684243
+      },
+      "pr_auc": {
+        "Benign": 0.9848406009870547,
+        "backdoor": 0.7706446857972176,
+        "ddos": 0.9694238750769661,
+        "dos": 0.8677044305450355,
+        "injection": 0.7220902897595712,
+        "mitm": 0.4450658149216054,
+        "password": 0.9244392926127991,
+        "ransomware": 0.9538372737571112,
+        "scanning": 0.5913219931404565,
+        "xss": 0.9414809408136936
+      },
+      "macro_roc_auc": 0.9803731662119883,
+      "macro_pr_auc": 0.8170849197411512,
+      "classes": [
+        "Benign",
+        "backdoor",
+        "ddos",
+        "dos",
+        "injection",
+        "mitm",
+        "password",
+        "ransomware",
+        "scanning",
+        "xss"
+      ],
+      "confusion_matrix": [
+        [
+          86268,
+          0,
+          123,
+          1383,
+          143,
+          3,
+          144,
+          14,
+          1135,
+          2763
+        ],
+        [
+          5,
+          13,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          160,
+          0,
+          33819,
+          2844,
+          548,
+          1,
+          41,
+          0,
+          11,
+          333
+        ],
+        [
+          191,
+          2,
+          752,
+          34235,
+          16,
+          8,
+          7,
+          0,
+          1,
+          6513
+        ],
+        [
+          169,
+          0,
+          589,
+          977,
+          12805,
+          0,
+          2336,
+          0,
+          8,
+          7552
+        ],
+        [
+          45,
+          0,
+          15,
+          635,
+          5,
+          401,
+          1,
+          0,
+          1,
+          44
+        ],
+        [
+          75,
+          0,
+          80,
+          195,
+          1461,
+          2,
+          22216,
+          0,
+          16,
+          3350
+        ],
+        [
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          77,
+          0,
+          0
+        ],
+        [
+          1387,
+          0,
+          17,
+          415,
+          45,
+          0,
+          28,
+          0,
+          2000,
+          186
+        ],
+        [
+          98,
+          0,
+          32,
+          4401,
+          784,
+          4,
+          1752,
+          0,
+          0,
+          136002
+        ]
+      ],
+      "ms_per_1000_rows": 63.944375170017025
+    }
+  }
+}

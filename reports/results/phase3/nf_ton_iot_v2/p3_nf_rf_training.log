@@ -1,0 +1,10 @@
+2026-12-25 09:00:25,479 random_forest {'max_depth': 20, 'weighting': 'none'} macro F1 0.7358
+2026-12-25 09:01:15,192 random_forest {'max_depth': 20, 'weighting': 'sqrt'} macro F1 0.7237
+2026-12-25 09:02:17,350 random_forest {'max_depth': 30, 'weighting': 'none'} macro F1 0.7179
+2026-12-25 09:03:18,762 random_forest {'max_depth': 30, 'weighting': 'sqrt'} macro F1 0.7137
+2026-12-25 09:14:30,400 random_forest {'max_depth': 20, 'weighting': 'none'} macro F1 0.6856
+2026-12-25 09:14:57,031 random_forest {'max_depth': 20, 'weighting': 'sqrt'} macro F1 0.6838
+2026-12-25 09:15:27,089 random_forest {'max_depth': 30, 'weighting': 'none'} macro F1 0.6495
+2026-12-25 09:15:57,329 random_forest {'max_depth': 30, 'weighting': 'sqrt'} macro F1 0.6466
+2026-12-25 09:26:56,790 random_forest validation: accuracy 0.8854 macro F1 0.7627 weighted F1 0.8820
+2026-12-25 09:26:56,790 random_forest train 628s size 99.5MB reload_ok True
