@@ -1,0 +1,6 @@
+2026-12-25 10:05:03,610 xgboost {'max_depth': 6, 'weighting': 'none'} macro F1 0.8204
+2026-12-25 10:06:55,162 xgboost {'max_depth': 6, 'weighting': 'sqrt'} macro F1 0.8138
+2026-12-25 10:08:59,257 xgboost {'max_depth': 8, 'weighting': 'none'} macro F1 0.8216
+2026-12-25 10:10:57,218 xgboost {'max_depth': 8, 'weighting': 'sqrt'} macro F1 0.8169
+2026-12-25 10:30:18,296 xgboost validation: accuracy 0.9486 macro F1 0.8378 weighted F1 0.9475
+2026-12-25 10:30:18,298 xgboost train 1104s size 6.4MB reload_ok True
