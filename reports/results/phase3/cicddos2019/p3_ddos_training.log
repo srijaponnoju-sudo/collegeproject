@@ -1,0 +1,12 @@
+2026-12-25 10:55:28,854 random_forest {'max_depth': 20, 'weighting': 'none'} macro F1 0.7891
+2026-12-25 10:56:19,100 random_forest {'max_depth': 20, 'weighting': 'sqrt'} macro F1 0.7899
+2026-12-25 10:57:20,624 random_forest {'max_depth': 30, 'weighting': 'none'} macro F1 0.7854
+2026-12-25 10:58:20,589 random_forest {'max_depth': 30, 'weighting': 'sqrt'} macro F1 0.7801
+2026-12-25 10:59:50,805 random_forest validation: accuracy 0.8777 macro F1 0.7895 weighted F1 0.8762
+2026-12-25 10:59:50,806 random_forest train 80s size 43.3MB reload_ok True
+2026-12-25 11:03:17,813 xgboost {'max_depth': 6, 'weighting': 'none'} macro F1 0.7980
+2026-12-25 11:06:36,305 xgboost {'max_depth': 6, 'weighting': 'sqrt'} macro F1 0.8042
+2026-12-25 11:10:29,462 xgboost {'max_depth': 8, 'weighting': 'none'} macro F1 0.7973
+2026-12-25 11:14:22,925 xgboost {'max_depth': 8, 'weighting': 'sqrt'} macro F1 0.8033
+2026-12-25 11:18:50,246 xgboost validation: accuracy 0.8797 macro F1 0.8032 weighted F1 0.8777
+2026-12-25 11:18:50,246 xgboost train 258s size 2.6MB reload_ok True
