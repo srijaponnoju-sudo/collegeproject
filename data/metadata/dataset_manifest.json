@@ -1,0 +1,5 @@
+{
+  "NF-ToN-IoT-v2": {"source": "kaggle: shahidabbas76/nf-ton-iot-v2-full-dataset", "rows": 16940496, "unique_rows": 2477944, "split_rows_used": 2477944, "seed": 42},
+  "CICIoT2023": {"source": "kaggle: madhavmalhotra/unb-cic-iot-dataset", "rows": 46686579, "unique_rows": 46686545, "split_rows_used": 2382141, "seed": 42},
+  "CIC-DDoS2019": {"source": "kaggle: rodrigorosasilva/cic-ddos2019-30gb-full-dataset-csv-files", "rows": 70427637, "unique_rows": 10174824, "split_rows_used": 400451, "seed": 42}
+}

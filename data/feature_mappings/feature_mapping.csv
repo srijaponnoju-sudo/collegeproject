@@ -1,0 +1,15 @@
+canonical_name,dataset,source_feature,meaning,unit,data_type,transformation,status,reason
+protocol,NF-ToN-IoT-v2,PROTOCOL,IP protocol number,code,integer,none,compatible,
+protocol,CIC-DDoS2019,Protocol,IP protocol number,code,integer,none,compatible,
+protocol,CICIoT2023,Protocol Type,Protocol value summarised over packets,code,float,none,partial,summarised values may not be whole protocol numbers
+flow_duration_ms,NF-ToN-IoT-v2,FLOW_DURATION_MILLISECONDS,Flow duration,ms,integer,none,partial,flow timeout rules differ between tools
+flow_duration_ms,CIC-DDoS2019,Flow Duration,Flow duration,microseconds (verify),integer,divide by 1000,partial,flow timeout rules differ between tools
+flow_duration_ms,CICIoT2023,flow_duration,Duration value,not verified,float,none,excluded,unit and definition not verified
+forward_packets,NF-ToN-IoT-v2,IN_PKTS,Packets from source to destination,packets,integer,none,partial,flow timeout rules differ between tools
+forward_packets,CIC-DDoS2019,Total Fwd Packets,Packets in forward direction,packets,integer,none,partial,flow timeout rules differ between tools
+backward_packets,NF-ToN-IoT-v2,OUT_PKTS,Packets from destination to source,packets,integer,none,partial,flow timeout rules differ between tools
+backward_packets,CIC-DDoS2019,Total Backward Packets,Packets in backward direction,packets,integer,none,partial,flow timeout rules differ between tools
+forward_bytes,NF-ToN-IoT-v2,IN_BYTES,Bytes from source to destination,bytes,integer,none,excluded,byte counting may differ (headers or payload)
+forward_bytes,CIC-DDoS2019,Total Length of Fwd Packets,Forward packet lengths,bytes,integer,none,excluded,byte counting may differ (headers or payload)
+tcp_flags,NF-ToN-IoT-v2,TCP_FLAGS,Combined TCP flag bits,bitmask,integer,none,excluded,bitmask is not the same as flag counts
+tcp_flags,CICIoT2023,syn_flag_number,SYN flag indicator,not verified,float,none,excluded,flag indicator is not the same as a bitmask
