@@ -1,0 +1,45 @@
+{
+  "rows": 70427637,
+  "features": 78,
+  "missing": {
+    "Flow Bytes/s": 249152
+  },
+  "infinite": {
+    "Flow Bytes/s": 1921598,
+    "Flow Packets/s": 2170750
+  },
+  "too_large_for_float32": {},
+  "negative": {
+    "Fwd Header Length": 8779248,
+    "Bwd Header Length": 243,
+    "Fwd Header Length.1": 8779248,
+    "Init_Win_bytes_forward": 63400523,
+    "Init_Win_bytes_backward": 68065922,
+    "min_seg_size_forward": 11359869
+  },
+  "constant": [
+    "Bwd PSH Flags",
+    "Fwd URG Flags",
+    "Bwd URG Flags",
+    "FIN Flag Count",
+    "PSH Flag Count",
+    "ECE Flag Count",
+    "Fwd Avg Bytes/Bulk",
+    "Fwd Avg Packets/Bulk",
+    "Fwd Avg Bulk Rate",
+    "Bwd Avg Bytes/Bulk",
+    "Bwd Avg Packets/Bulk",
+    "Bwd Avg Bulk Rate"
+  ],
+  "near_constant_99.9": [
+    "Bwd Packet Length Std",
+    "Fwd PSH Flags",
+    "SYN Flag Count",
+    "RST Flag Count",
+    "URG Flag Count",
+    "CWE Flag Count"
+  ],
+  "duplicate_rows": 60252813,
+  "unique_rows": 10174824,
+  "rows_with_conflicting_labels": 506550
+}
