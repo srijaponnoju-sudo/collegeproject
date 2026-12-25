@@ -17,3 +17,10 @@ Source: Kaggle copy (madhavmalhotra/unb-cic-iot-dataset), not the official downl
 - Class imbalance: largest 7,200,504 (DDoS-ICMP_Flood), smallest 1,252 (Uploading_Attack)
 
 Split: not yet created.
+
+## Split (update)
+- Sampled up to about 100,000 rows per class, all rows for smaller classes
+- Unique rows after sampling: 2,382,141, all 34 classes
+- Stratified 70/15/15 split, seed 42
+- Shared rows between train, validation and test: 0
+- Limitation: large classes are sampled, so class proportions differ from the full dataset
