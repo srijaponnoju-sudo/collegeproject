@@ -1,0 +1,25 @@
+{
+  "rows": 46686579,
+  "missing": {},
+  "infinite": {},
+  "too_large_for_float32": {},
+  "negative": {},
+  "constant": [],
+  "near_constant_99.9": [
+    "Drate",
+    "ece_flag_number",
+    "cwr_flag_number",
+    "DNS",
+    "Telnet",
+    "SMTP",
+    "SSH",
+    "IRC",
+    "DHCP",
+    "ARP",
+    "IPv",
+    "LLC"
+  ],
+  "duplicate_rows": 34,
+  "unique_rows": 46686545,
+  "rows_with_conflicting_labels": 0
+}
