@@ -81,3 +81,6 @@ Columns (88)
 - Bulk: Fwd and Bwd Avg Bytes, Packets and Bulk Rate
 - Activity: Active and Idle Mean, Std, Max, Min
 - Label: Label
+
+## Descriptive statistics
+See reports/tables/. Computed on a 1% random sample of each dataset; infinite values ignored.
