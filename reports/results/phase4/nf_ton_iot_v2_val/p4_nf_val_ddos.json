@@ -1,0 +1,156 @@
+{
+  "withheld": "ddos",
+  "split": "val",
+  "seed": 42,
+  "config": {
+    "unknown_percentile": 95,
+    "anomaly_percentile": 95,
+    "confidence_percentile": 5,
+    "ensemble_members": 5,
+    "boost_rounds": 60,
+    "max_depth": 6,
+    "shap_coverage": 0.9,
+    "seed": 42
+  },
+  "train_classes": {
+    "Benign": 5000,
+    "dos": 5000,
+    "injection": 5000,
+    "mitm": 5000,
+    "password": 5000,
+    "xss": 5000,
+    "scanning": 5000,
+    "ransomware": 391,
+    "backdoor": 96
+  },
+  "eval_rows": {
+    "Benign": 5000,
+    "backdoor": 21,
+    "ddos": 5000,
+    "dos": 5000,
+    "injection": 5000,
+    "mitm": 1147,
+    "password": 5000,
+    "ransomware": 84,
+    "scanning": 4078,
+    "xss": 5000
+  },
+  "methods": {
+    "low_confidence": {
+      "auroc": 0.6035551137487636,
+      "aupr": 0.16561524818920248,
+      "recall": 0.0566,
+      "precision": 0.15439170758319695,
+      "benign_fpr": 0.0198
+    },
+    "autoencoder": {
+      "auroc": 0.7855603099241675,
+      "aupr": 0.3967288291372756,
+      "recall": 0.4328,
+      "precision": 0.6321939818872334,
+      "benign_fpr": 0.0222
+    },
+    "isolation_forest": {
+      "auroc": 0.7437446620507747,
+      "aupr": 0.295817520543018,
+      "recall": 0.131,
+      "precision": 0.3136973180076628,
+      "benign_fpr": 0.0192
+    },
+    "shap_error": {
+      "auroc": 0.870153234421365,
+      "aupr": 0.7105041132856309,
+      "recall": 0.6014,
+      "precision": 0.6804706947273139,
+      "benign_fpr": 0.0768
+    },
+    "epistemic": {
+      "auroc": 0.883027563468513,
+      "aupr": 0.674484577851733,
+      "recall": 0.6658,
+      "precision": 0.6842754367934224,
+      "benign_fpr": 0.0666
+    },
+    "gmm": {
+      "auroc": 0.8017962578305309,
+      "aupr": 0.6015890913131421,
+      "recall": 0.5258,
+      "precision": 0.6525192355423182,
+      "benign_fpr": 0.064
+    }
+  },
+  "policy": {
+    "unknown_recall": 0.5252,
+    "unknown_precision": 0.6969214437367304,
+    "benign_flagged_unknown": 0.0152,
+    "unknown_passed_as_benign": 0.0032,
+    "confusion": {
+      "benign": {
+        "BENIGN": 3884,
+        "KNOWN_ATTACK": 507,
+        "UNKNOWN_SUSPICIOUS": 76,
+        "UNCERTAIN_REVIEW": 533
+      },
+      "known_attack": {
+        "BENIGN": 64,
+        "KNOWN_ATTACK": 21851,
+        "UNKNOWN_SUSPICIOUS": 1066,
+        "UNCERTAIN_REVIEW": 2349
+      },
+      "unknown": {
+        "BENIGN": 16,
+        "KNOWN_ATTACK": 2068,
+        "UNKNOWN_SUSPICIOUS": 2626,
+        "UNCERTAIN_REVIEW": 290
+      }
+    }
+  },
+  "known_macro_f1": 0.770114971725535,
+  "limits": {
+    "low_confidence": 0.5567931532859802,
+    "autoencoder": 0.5326796853702185,
+    "isolation_forest": 0.5686664084746875,
+    "shap_error": 0.29722801752203093,
+    "epistemic": 0.012657195329666138,
+    "gmm": 4.087117548695874
+  },
+  "policy_limits": {
+    "unknown": 4.087117548695874,
+    "anomaly": 0.3293048375027598,
+    "confidence": 0.468761146068573
+  },
+  "shap_features": [
+    "L7_PROTO",
+    "IN_BYTES",
+    "IN_PKTS",
+    "OUT_BYTES",
+    "TCP_FLAGS",
+    "CLIENT_TCP_FLAGS",
+    "SERVER_TCP_FLAGS",
+    "DURATION_OUT",
+    "LONGEST_FLOW_PKT",
+    "SHORTEST_FLOW_PKT",
+    "MIN_IP_PKT_LEN",
+    "SRC_TO_DST_SECOND_BYTES",
+    "DST_TO_SRC_SECOND_BYTES",
+    "SRC_TO_DST_AVG_THROUGHPUT",
+    "DST_TO_SRC_AVG_THROUGHPUT",
+    "NUM_PKTS_UP_TO_128_BYTES",
+    "NUM_PKTS_128_TO_256_BYTES",
+    "TCP_WIN_MAX_IN",
+    "TCP_WIN_MAX_OUT",
+    "DNS_QUERY_ID",
+    "DNS_QUERY_TYPE",
+    "DNS_TTL_ANSWER"
+  ],
+  "gmm": {
+    "components": 6,
+    "covariance": "full"
+  },
+  "mean_uncertainty": {
+    "epistemic": 0.006196563132107258,
+    "aleatoric": 0.6863899827003479
+  },
+  "train_seconds": 493.51642513275146,
+  "ms_per_1000_rows": 8359.432767073899
+}
