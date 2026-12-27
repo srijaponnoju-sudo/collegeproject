@@ -1,0 +1,9 @@
+# Percentiles are applied to validation data only.
+unknown_percentile: 95     # GMM and other scores, on known-class validation rows
+anomaly_percentile: 95     # autoencoder error, on benign validation rows
+confidence_percentile: 5   # confidence of correctly classified validation rows
+ensemble_members: 5
+boost_rounds: 60
+max_depth: 6
+shap_coverage: 0.90
+seed: 42
