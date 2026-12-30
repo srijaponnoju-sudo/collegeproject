@@ -1,0 +1,171 @@
+{
+  "withheld": "NetBIOS",
+  "split": "val",
+  "seed": 42,
+  "config": {
+    "unknown_percentile": 95,
+    "anomaly_percentile": 95,
+    "confidence_percentile": 5,
+    "ensemble_members": 5,
+    "boost_rounds": 60,
+    "max_depth": 6,
+    "shap_coverage": 0.9,
+    "seed": 42
+  },
+  "train_classes": {
+    "BENIGN": 5000,
+    "DNS": 5000,
+    "MSSQL": 5000,
+    "NTP": 5000,
+    "SNMP": 5000,
+    "UDPLag": 5000,
+    "SSDP": 5000,
+    "Syn": 5000,
+    "TFTP": 5000,
+    "UDP": 5000,
+    "LDAP": 2194,
+    "Portmap": 468,
+    "WebDDoS": 271
+  },
+  "eval_rows": {
+    "BENIGN": 5000,
+    "DNS": 1326,
+    "LDAP": 470,
+    "MSSQL": 3181,
+    "NTP": 5000,
+    "NetBIOS": 186,
+    "Portmap": 101,
+    "SNMP": 1117,
+    "SSDP": 5000,
+    "Syn": 2236,
+    "TFTP": 5000,
+    "UDP": 5000,
+    "UDPLag": 3620,
+    "WebDDoS": 58
+  },
+  "methods": {
+    "low_confidence": {
+      "auroc": 0.6412323677674923,
+      "aupr": 0.006708763504034267,
+      "recall": 0.03763440860215054,
+      "precision": 0.0035228988424760945,
+      "benign_fpr": 0.001
+    },
+    "autoencoder": {
+      "auroc": 0.43454084842183893,
+      "aupr": 0.004277849662109983,
+      "recall": 0.07526881720430108,
+      "precision": 0.0070921985815602835,
+      "benign_fpr": 0.0082
+    },
+    "isolation_forest": {
+      "auroc": 0.36145616647499074,
+      "aupr": 0.004038231169266443,
+      "recall": 0.04838709677419355,
+      "precision": 0.005851755526657998,
+      "benign_fpr": 0.0438
+    },
+    "shap_error": {
+      "auroc": 0.8541369119800228,
+      "aupr": 0.03317554312157358,
+      "recall": 0.41935483870967744,
+      "precision": 0.039136979427997994,
+      "benign_fpr": 0.1058
+    },
+    "epistemic": {
+      "auroc": 0.8907654926477854,
+      "aupr": 0.062193082258870575,
+      "recall": 0.4946236559139785,
+      "precision": 0.051111111111111114,
+      "benign_fpr": 0.0212
+    },
+    "gmm": {
+      "auroc": 0.788910509782718,
+      "aupr": 0.02961847956798885,
+      "recall": 0.3602150537634409,
+      "precision": 0.03387259858442872,
+      "benign_fpr": 0.0668
+    }
+  },
+  "policy": {
+    "unknown_recall": 0.3602150537634409,
+    "unknown_precision": 0.037305122494432075,
+    "benign_flagged_unknown": 0.0312,
+    "unknown_passed_as_benign": 0.0,
+    "confusion": {
+      "benign": {
+        "BENIGN": 4555,
+        "KNOWN_ATTACK": 3,
+        "UNKNOWN_SUSPICIOUS": 156,
+        "UNCERTAIN_REVIEW": 286
+      },
+      "known_attack": {
+        "BENIGN": 2,
+        "KNOWN_ATTACK": 27351,
+        "UNKNOWN_SUSPICIOUS": 1573,
+        "UNCERTAIN_REVIEW": 3183
+      },
+      "unknown": {
+        "BENIGN": 0,
+        "KNOWN_ATTACK": 118,
+        "UNKNOWN_SUSPICIOUS": 67,
+        "UNCERTAIN_REVIEW": 1
+      }
+    }
+  },
+  "known_macro_f1": 0.8262066746979607,
+  "limits": {
+    "low_confidence": 0.5046976804733276,
+    "autoencoder": 1.7859092460538324,
+    "isolation_forest": 0.568801400477479,
+    "shap_error": 0.13497210561076195,
+    "epistemic": 0.006094986107200384,
+    "gmm": 3.9545867530099854
+  },
+  "policy_limits": {
+    "unknown": 3.9545867530099854,
+    "anomaly": 0.48021864201999975,
+    "confidence": 0.5209943056106567
+  },
+  "shap_features": [
+    "Flow Duration",
+    "Total Fwd Packets",
+    "Total Length of Fwd Packets",
+    "Fwd Packet Length Max",
+    "Fwd Packet Length Min",
+    "Fwd Packet Length Mean",
+    "Fwd Packet Length Std",
+    "Flow Bytes/s",
+    "Flow Packets/s",
+    "Flow IAT Mean",
+    "Flow IAT Std",
+    "Flow IAT Max",
+    "Fwd IAT Total",
+    "Fwd IAT Mean",
+    "Fwd Header Length",
+    "Fwd Packets/s",
+    "Bwd Packets/s",
+    "Min Packet Length",
+    "Max Packet Length",
+    "Packet Length Mean",
+    "Packet Length Std",
+    "ACK Flag Count",
+    "URG Flag Count",
+    "Average Packet Size",
+    "Subflow Fwd Bytes",
+    "Init_Win_bytes_forward",
+    "Init_Win_bytes_backward",
+    "act_data_pkt_fwd",
+    "min_seg_size_forward"
+  ],
+  "gmm": {
+    "components": 6,
+    "covariance": "full"
+  },
+  "mean_uncertainty": {
+    "epistemic": 0.0013934774324297905,
+    "aleatoric": 0.3418993055820465
+  },
+  "train_seconds": 925.1544671058655,
+  "ms_per_1000_rows": 9935.535836721621
+}
