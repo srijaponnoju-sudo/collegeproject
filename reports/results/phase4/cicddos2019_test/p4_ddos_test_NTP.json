@@ -1,0 +1,169 @@
+{
+  "withheld": "NTP",
+  "split": "test",
+  "seed": 42,
+  "config": {
+    "unknown_percentile": 95,
+    "anomaly_percentile": 95,
+    "confidence_percentile": 5,
+    "ensemble_members": 5,
+    "boost_rounds": 60,
+    "max_depth": 6,
+    "shap_coverage": 0.9,
+    "seed": 42
+  },
+  "train_classes": {
+    "BENIGN": 5000,
+    "DNS": 5000,
+    "MSSQL": 5000,
+    "SSDP": 5000,
+    "SNMP": 5000,
+    "UDPLag": 5000,
+    "UDP": 5000,
+    "Syn": 5000,
+    "TFTP": 5000,
+    "LDAP": 2194,
+    "NetBIOS": 869,
+    "Portmap": 468,
+    "WebDDoS": 271
+  },
+  "eval_rows": {
+    "BENIGN": 5000,
+    "DNS": 1326,
+    "LDAP": 471,
+    "MSSQL": 3181,
+    "NTP": 5000,
+    "NetBIOS": 186,
+    "Portmap": 100,
+    "SNMP": 1118,
+    "SSDP": 5000,
+    "Syn": 2236,
+    "TFTP": 5000,
+    "UDP": 5000,
+    "UDPLag": 3620,
+    "WebDDoS": 58
+  },
+  "methods": {
+    "low_confidence": {
+      "auroc": 0.7071630263809761,
+      "aupr": 0.3079519468731385,
+      "recall": 0.2198,
+      "precision": 0.39418938307030127,
+      "benign_fpr": 0.0004
+    },
+    "autoencoder": {
+      "auroc": 0.8018419866237305,
+      "aupr": 0.34767873390789844,
+      "recall": 0.3466,
+      "precision": 0.5309436274509803,
+      "benign_fpr": 0.0102
+    },
+    "isolation_forest": {
+      "auroc": 0.8201590599455041,
+      "aupr": 0.3363558610523417,
+      "recall": 0.1192,
+      "precision": 0.31922870915907875,
+      "benign_fpr": 0.0468
+    },
+    "shap_error": {
+      "auroc": 0.9636509072330939,
+      "aupr": 0.7865504084629746,
+      "recall": 0.7504,
+      "precision": 0.6937869822485208,
+      "benign_fpr": 0.1172
+    },
+    "epistemic": {
+      "auroc": 0.9450100012385435,
+      "aupr": 0.770190057711713,
+      "recall": 0.781,
+      "precision": 0.7259713701431493,
+      "benign_fpr": 0.0252
+    },
+    "gmm": {
+      "auroc": 0.9281739069853852,
+      "aupr": 0.6846916637317558,
+      "recall": 0.6598,
+      "precision": 0.6728533550887212,
+      "benign_fpr": 0.0662
+    }
+  },
+  "policy": {
+    "unknown_recall": 0.6574,
+    "unknown_precision": 0.7026507054296708,
+    "benign_flagged_unknown": 0.0266,
+    "unknown_passed_as_benign": 0.0,
+    "confusion": {
+      "benign": {
+        "BENIGN": 4537,
+        "KNOWN_ATTACK": 1,
+        "UNKNOWN_SUSPICIOUS": 133,
+        "UNCERTAIN_REVIEW": 329
+      },
+      "known_attack": {
+        "BENIGN": 1,
+        "KNOWN_ATTACK": 23173,
+        "UNKNOWN_SUSPICIOUS": 1258,
+        "UNCERTAIN_REVIEW": 2864
+      },
+      "unknown": {
+        "BENIGN": 0,
+        "KNOWN_ATTACK": 1636,
+        "UNKNOWN_SUSPICIOUS": 3287,
+        "UNCERTAIN_REVIEW": 77
+      }
+    }
+  },
+  "known_macro_f1": 0.78819595132259,
+  "limits": {
+    "low_confidence": 0.5093361735343933,
+    "autoencoder": 1.3647172711582096,
+    "isolation_forest": 0.5635903003150564,
+    "shap_error": 0.15445643638755385,
+    "epistemic": 0.006653904914855957,
+    "gmm": 3.9426937402159776
+  },
+  "policy_limits": {
+    "unknown": 3.9426937402159776,
+    "anomaly": 0.48021870497330654,
+    "confidence": 0.5149543285369873
+  },
+  "shap_features": [
+    "Flow Duration",
+    "Total Length of Fwd Packets",
+    "Fwd Packet Length Max",
+    "Fwd Packet Length Min",
+    "Fwd Packet Length Mean",
+    "Fwd Packet Length Std",
+    "Flow Bytes/s",
+    "Flow Packets/s",
+    "Flow IAT Mean",
+    "Flow IAT Std",
+    "Flow IAT Max",
+    "Flow IAT Min",
+    "Fwd IAT Total",
+    "Fwd IAT Mean",
+    "Fwd IAT Max",
+    "Fwd Header Length",
+    "Fwd Packets/s",
+    "Bwd Packets/s",
+    "Min Packet Length",
+    "Max Packet Length",
+    "Packet Length Mean",
+    "Packet Length Std",
+    "ACK Flag Count",
+    "URG Flag Count",
+    "Average Packet Size",
+    "Init_Win_bytes_forward",
+    "min_seg_size_forward"
+  ],
+  "gmm": {
+    "components": 6,
+    "covariance": "full"
+  },
+  "mean_uncertainty": {
+    "epistemic": 0.00419596116989851,
+    "aleatoric": 0.45430800318717957
+  },
+  "train_seconds": 884.4404509067535,
+  "ms_per_1000_rows": 10543.32106474488
+}
