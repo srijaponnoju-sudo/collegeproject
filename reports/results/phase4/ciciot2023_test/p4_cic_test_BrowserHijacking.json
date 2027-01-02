@@ -1,0 +1,202 @@
+{
+  "withheld": "BrowserHijacking",
+  "split": "test",
+  "seed": 42,
+  "config": {
+    "unknown_percentile": 95,
+    "anomaly_percentile": 95,
+    "confidence_percentile": 5,
+    "ensemble_members": 5,
+    "boost_rounds": 60,
+    "max_depth": 6,
+    "shap_coverage": 0.9,
+    "seed": 42
+  },
+  "train_classes": {
+    "BenignTraffic": 5000,
+    "Recon-HostDiscovery": 5000,
+    "DDoS-ACK_Fragmentation": 5000,
+    "DDoS-HTTP_Flood": 5000,
+    "DDoS-ICMP_Flood": 5000,
+    "DDoS-PSHACK_Flood": 5000,
+    "DDoS-ICMP_Fragmentation": 5000,
+    "DDoS-RSTFINFlood": 5000,
+    "DDoS-SYN_Flood": 5000,
+    "DDoS-UDP_Flood": 5000,
+    "DDoS-SlowLoris": 5000,
+    "DDoS-SynonymousIP_Flood": 5000,
+    "DDoS-TCP_Flood": 5000,
+    "DNS_Spoofing": 5000,
+    "DDoS-UDP_Fragmentation": 5000,
+    "DictionaryBruteForce": 5000,
+    "DoS-HTTP_Flood": 5000,
+    "Recon-PortScan": 5000,
+    "DoS-SYN_Flood": 5000,
+    "DoS-TCP_Flood": 5000,
+    "DoS-UDP_Flood": 5000,
+    "MITM-ArpSpoofing": 5000,
+    "Mirai-greeth_flood": 5000,
+    "Mirai-greip_flood": 5000,
+    "Mirai-udpplain": 5000,
+    "VulnerabilityScan": 5000,
+    "Recon-OSScan": 5000,
+    "CommandInjection": 3786,
+    "SqlInjection": 3672,
+    "XSS": 2692,
+    "Backdoor_Malware": 2253,
+    "Recon-PingSweep": 1583,
+    "Uploading_Attack": 876
+  },
+  "eval_rows": {
+    "Backdoor_Malware": 482,
+    "BenignTraffic": 5000,
+    "BrowserHijacking": 879,
+    "CommandInjection": 811,
+    "DDoS-ACK_Fragmentation": 5000,
+    "DDoS-HTTP_Flood": 4318,
+    "DDoS-ICMP_Flood": 5000,
+    "DDoS-ICMP_Fragmentation": 5000,
+    "DDoS-PSHACK_Flood": 5000,
+    "DDoS-RSTFINFlood": 5000,
+    "DDoS-SYN_Flood": 5000,
+    "DDoS-SlowLoris": 3514,
+    "DDoS-SynonymousIP_Flood": 5000,
+    "DDoS-TCP_Flood": 5000,
+    "DDoS-UDP_Flood": 5000,
+    "DDoS-UDP_Fragmentation": 5000,
+    "DNS_Spoofing": 5000,
+    "DictionaryBruteForce": 1959,
+    "DoS-HTTP_Flood": 5000,
+    "DoS-SYN_Flood": 5000,
+    "DoS-TCP_Flood": 5000,
+    "DoS-UDP_Flood": 5000,
+    "MITM-ArpSpoofing": 5000,
+    "Mirai-greeth_flood": 5000,
+    "Mirai-greip_flood": 5000,
+    "Mirai-udpplain": 5000,
+    "Recon-HostDiscovery": 5000,
+    "Recon-OSScan": 5000,
+    "Recon-PingSweep": 339,
+    "Recon-PortScan": 5000,
+    "SqlInjection": 786,
+    "Uploading_Attack": 188,
+    "VulnerabilityScan": 5000,
+    "XSS": 577
+  },
+  "methods": {
+    "low_confidence": {
+      "auroc": 0.9255712532647498,
+      "aupr": 0.048147413192751204,
+      "recall": 0.3503981797497156,
+      "precision": 0.04895104895104895,
+      "benign_fpr": 0.1052
+    },
+    "autoencoder": {
+      "auroc": 0.18857884284837054,
+      "aupr": 0.003763779539576444,
+      "recall": 0.006825938566552901,
+      "precision": 0.0008854781582054309,
+      "benign_fpr": 0.0004
+    },
+    "isolation_forest": {
+      "auroc": 0.26056088479270745,
+      "aupr": 0.004150571613577433,
+      "recall": 0.022753128555176336,
+      "precision": 0.0028608210556429693,
+      "benign_fpr": 0.0114
+    },
+    "shap_error": {
+      "auroc": 0.787696955924202,
+      "aupr": 0.01511792032546434,
+      "recall": 0.05005688282138794,
+      "precision": 0.006739163731046102,
+      "benign_fpr": 0.0144
+    },
+    "epistemic": {
+      "auroc": 0.9421506360665886,
+      "aupr": 0.06733144190665566,
+      "recall": 0.4653014789533561,
+      "precision": 0.06147602585299865,
+      "benign_fpr": 0.1092
+    },
+    "gmm": {
+      "auroc": 0.7803863066253656,
+      "aupr": 0.014965379404431668,
+      "recall": 0.10011376564277588,
+      "precision": 0.013402375875723424,
+      "benign_fpr": 0.1394
+    }
+  },
+  "policy": {
+    "unknown_recall": 0.09670079635949944,
+    "unknown_precision": 0.014839385474860335,
+    "benign_flagged_unknown": 0.0134,
+    "unknown_passed_as_benign": 0.0,
+    "confusion": {
+      "benign": {
+        "BENIGN": 2684,
+        "KNOWN_ATTACK": 60,
+        "UNKNOWN_SUSPICIOUS": 67,
+        "UNCERTAIN_REVIEW": 2189
+      },
+      "known_attack": {
+        "BENIGN": 71,
+        "KNOWN_ATTACK": 111494,
+        "UNKNOWN_SUSPICIOUS": 5576,
+        "UNCERTAIN_REVIEW": 10833
+      },
+      "unknown": {
+        "BENIGN": 0,
+        "KNOWN_ATTACK": 327,
+        "UNKNOWN_SUSPICIOUS": 85,
+        "UNCERTAIN_REVIEW": 467
+      }
+    }
+  },
+  "known_macro_f1": 0.8729264596346469,
+  "limits": {
+    "low_confidence": 0.64662766456604,
+    "autoencoder": 4.472058186688257,
+    "isolation_forest": 0.5707892098614472,
+    "shap_error": 0.0657895522873669,
+    "epistemic": 0.025521188974380493,
+    "gmm": 4.045016986290583
+  },
+  "policy_limits": {
+    "unknown": 4.045016986290583,
+    "anomaly": 1.5890521122716763,
+    "confidence": 0.7460106611251831
+  },
+  "shap_features": [
+    "flow_duration",
+    "Header_Length",
+    "Protocol Type",
+    "Rate",
+    "fin_flag_number",
+    "syn_flag_number",
+    "psh_flag_number",
+    "ack_count",
+    "syn_count",
+    "fin_count",
+    "urg_count",
+    "rst_count",
+    "ICMP",
+    "Tot sum",
+    "Min",
+    "Tot size",
+    "IAT",
+    "Number",
+    "Magnitue",
+    "Weight"
+  ],
+  "gmm": {
+    "components": 6,
+    "covariance": "full"
+  },
+  "mean_uncertainty": {
+    "epistemic": 0.0037004458718001842,
+    "aleatoric": 0.19996488094329834
+  },
+  "train_seconds": 5867.082083940506,
+  "ms_per_1000_rows": 24379.483099538713
+}
